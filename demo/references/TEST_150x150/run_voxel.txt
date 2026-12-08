@@ -1,0 +1,51 @@
+========================================
+Voxel workflow started
+Start:
+========================================
+VTS file found: PhaseField_150x150.vts
+
+[1/4] Starting ExportMicrostructure...
+
+ExportMicrostructure completed.
+
+[2/4] Starting XtalMesh container...
+========================================
+XtalMesh started
+Start:
+========================================
+
+[1/2] Starting xtal_smoother.py...
+
+[2/2] Starting xtal_mesher.py...
+
+========================================
+XTALMESH ELAPSED TIMES
+========================================
+Smoother : 00:02:29
+Mesher : 00:03:14
+----------------------------------------
+XtalMesh : 00:05:43
+========================================
+End:
+========================================
+[3/4] Starting Export2Ansys...
+
+Export2Ansys completed.
+
+[4/4] Starting Ansys...
+
+Ansys completed.
+
+
+========================================
+ELAPSED TIMES
+========================================
+ExportMicrostructure : 00:02:11
+XtalMesh : 00:05:43
+Export2Ansys : 00:00:06
+Ansys : 00:03:00
+----------------------------------------
+TOTAL : 00:11:00
+========================================
+End:
+========================================

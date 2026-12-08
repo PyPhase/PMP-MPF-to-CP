@@ -1,0 +1,16 @@
+
+
+
+ SOLUTION HISTORY INFORMATION FOR JOB: file.mntr                                                                                                                                                                                                                                                           
+ ANSYS RELEASE 2024 R1          BUILD 24.1        14:43:34    12/02/2026
+
+  LOAD   SUB-  NO.  NO.    TOTL  INCREMENT    TOTAL         VARIAB 1     VARIAB 2     VARIAB 3     VARIAB 4
+  STEP   STEP ATTMP ITER   ITER  TIME/LFACT   TIME/LFACT    MONITOR      MONITOR      MONITOR     MONITOR
+                                                             Wall         MxDs         MxPl         MxRe
+
+     1      1    1     2      2    0.10000      0.10000       16.203      0.47812E-04  0.78886E-30  0.39086E-05
+     1      2    1     1      3    0.10000      0.20000       24.121      0.95624E-04  0.78886E-30  0.40574E-06
+     1      3    1     1      4    0.15000      0.35000       32.011      0.16734E-03  0.78886E-30  0.63174E-06
+     1      4    1     1      5    0.22500      0.57500       39.831      0.27492E-03  0.78886E-30  0.70554E-06
+     1      5    1     1      6    0.33750      0.91250       47.580      0.43628E-03  0.78886E-30  0.87279E-06
+     1      6    1     1      7    0.87500E-01   1.0000       55.349      0.47812E-03  0.78886E-30  0.41191E-06

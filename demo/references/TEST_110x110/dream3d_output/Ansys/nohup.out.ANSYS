@@ -1,0 +1,40 @@
+Reading Abaqus .inp via meshio…
+   [TIMER] Read:   0.715 s
+Snapping RVE boundary nodes from imported boundary node sets...
+   XMIN: 3752 imported nodes, target = 1.00000000e-02
+   XMAX: 3320 imported nodes, target = 1.09000000e+02
+   YMIN: 2976 imported nodes, target = 1.00000000e-02
+   YMAX: 2472 imported nodes, target = 1.09000000e+02
+   ZMIN: 2944 imported nodes, target = 0.00000000e+00
+   ZMAX: 1910 imported nodes, target = 1.88000000e+02
+Detecting nodes on the RVE facets...
+[96m   [TIMER] Node sets constructed in 0.009 s[0m
+Tet10 repair summary: conservative_midnodes=12571, bad_after_conservative=2, broader_midnodes=11, remaining_bad=1
+WARNING: Some Tet10 elements still have detJ <= tolerance. First remaining 1-based element IDs: [65609]
+Deleted 1 tetra element(s) (remaining non-positive detJ boundary sliver elements after flattening).
+   Deleted old 1-based element IDs: [65609]
+   Tet count: 82636 -> 82635
+Removed 4 unused mesh nodes.
+Detecting nodes on the RVE facets...
+[96m   [TIMER] Node sets constructed in 0.009 s[0m
+RVE boundary nodes snapped; Tet10 midsides repaired/check if needed.
+Points: 119909 | Hex: 0 | Tet: 82635 | Number of grains from point fields: 0 | Sets: point=6 hex_elsets=0 tet_elsets=41
+Small-grain cleanup removed 0 grain(s) in 0.008 s
+Removed 0 small grain(s).
+Triple-junction stats written to triple_lines_stats.dat (4034 nodes, 4020 segments) in 0.103 s
+Initializing Ansys context class…
+   [TIMER] Initializing done:   0.001 s
+Writing Ansys .dat files…
+   [TIMER] Wrote: ./Node_Def.dat: 0.282 s
+   [TIMER] Wrote: ./Elem_Def.dat: 0.249 s
+   [TIMER] Wrote: ./Set_Def.dat: 0.172 s
+Making cohesive zone elements…
+Found 17740 shared tetra10 interface faces in 0.08555582899134606  s
+   [TIMER] Cohesive zone elements created in 0.050 s
+Writing Ansys .dat files…
+   [TIMER] Wrote: ./Node_Sep_Def.dat: 0.374 s
+   [TIMER] Wrote: ./Elem_Sep_Def.dat: 0.236 s
+   [TIMER] Wrote: ./Set_Sep_Def.dat: 0.201 s
+   [TIMER] Wrote: ./Interface_Sep_Def.dat: 0.133 s
+RVE BC: CE_X=8454, CE_Y=6346, CE_Z=6049; total=20849; files at ./BC_Shared
+[TIMER] Total time: 2.980 s

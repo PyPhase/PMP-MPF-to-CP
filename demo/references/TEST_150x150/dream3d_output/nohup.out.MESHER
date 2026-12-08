@@ -1,0 +1,645 @@
+6 10 12 2 9 5 16 13 0 14 4 1 19 8 18 11 3 17 15 7 
+TBB threads 64
+bbox_diag_length = 283.729
+ideal_edge_length = 14.1864
+stage = 2
+eps_input = 0.283729
+eps = 0.157069
+eps_simplification = 0.125655
+eps_coplanar = 0.000283729
+dd = 0.189152
+dd_simplification = 0.151322
+collapsing 26.0057
+swapping 0.915496
+#boundary_e1 = 49
+#boundary_e2 = 169
+FAIL subdivide_tets
+#boundary_e1 = 51
+#boundary_e2 = 169
+known_surface_fs.size = 0
+known_not_surface_fs.size = 0
+initializing...
+edge collapsing...
+fixed 5 tangled element
+success(env) = 430149
+success = 465599(1976906)
+success(env) = 17552
+success = 18806(309382)
+success(env) = 2474
+success = 2638(193773)
+success(env) = 414
+success = 436(96713)
+success(env) = 105
+success = 114(26787)
+success(env) = 35
+success = 42(6791)
+success(env) = 10
+success = 10(2091)
+success(env) = 1
+success = 1(559)
+success(env) = 1
+success = 1(85)
+success(env) = 0
+success = 0(77)
+edge collapsing done!
+time = 53.5248s
+#v = 18331
+#t = 111753
+max_energy = 985712
+avg_energy = 20.7331
+2757885 ==> 926018
+#boundary_e1 = 49
+#boundary_e2 = 169
+known_surface_fs.size = 0
+known_not_surface_fs.size = 0
+initializing...
+//////////////// pass 0 ////////////////
+edge splitting...
+fixed 0 tangled element
+success = 8803(8803)
+edge splitting done!
+time = 0.24296s
+#v = 27152
+#t = 155356
+max_energy = 985712
+avg_energy = 17.1824
+edge collapsing...
+fixed 0 tangled element
+success(env) = 440
+success = 6941(228074)
+success(env) = 97
+success = 365(84535)
+success(env) = 42
+success = 63(20372)
+success(env) = 6
+success = 13(3747)
+success(env) = 1
+success = 7(836)
+success(env) = 0
+success = 2(441)
+success(env) = 0
+success = 0(173)
+edge collapsing done!
+time = 3.13867s
+#v = 19761
+#t = 118598
+max_energy = 985712
+avg_energy = 18.5526
+edge swapping...
+fixed 0 tangled element
+success3 = 11731
+success4 = 12832
+success5 = 1696
+success = 26259(107933)
+edge swapping done!
+time = 0.854494s
+#v = 19761
+#t = 108563
+max_energy = 12817.9
+avg_energy = 7.26477
+vertex smoothing...
+success = 8180(18620)
+vertex smoothing done!
+time = 0.573858s
+#v = 19761
+#t = 108563
+max_energy = 12817.9
+avg_energy = 6.46815
+//////////////// pass 1 ////////////////
+edge splitting...
+fixed 0 tangled element
+success = 2741(2741)
+edge splitting done!
+time = 0.189218s
+#v = 22502
+#t = 119453
+max_energy = 12817.9
+avg_energy = 6.3033
+edge collapsing...
+fixed 0 tangled element
+success(env) = 2259
+success = 4695(188007)
+success(env) = 215
+success = 323(119742)
+success(env) = 24
+success = 37(21061)
+success(env) = 5
+success = 7(2947)
+success(env) = 0
+success = 2(549)
+success(env) = 0
+success = 0(208)
+edge collapsing done!
+time = 3.849s
+#v = 17438
+#t = 96191
+max_energy = 209.14
+avg_energy = 5.61791
+edge swapping...
+fixed 0 tangled element
+success3 = 1522
+success4 = 5088
+success5 = 547
+success = 7157(58890)
+edge swapping done!
+time = 0.42539s
+#v = 17438
+#t = 95216
+max_energy = 209.14
+avg_energy = 5.45371
+vertex smoothing...
+success = 6050(16158)
+vertex smoothing done!
+time = 0.440359s
+#v = 17438
+#t = 95216
+max_energy = 209.14
+avg_energy = 5.30564
+//////////////// pass 2 ////////////////
+edge splitting...
+fixed 0 tangled element
+success = 2058(2058)
+edge splitting done!
+time = 0.183259s
+#v = 19496
+#t = 103021
+max_energy = 209.14
+avg_energy = 5.2451
+edge collapsing...
+fixed 0 tangled element
+success(env) = 442
+success = 2307(172614)
+success(env) = 56
+success = 143(58132)
+success(env) = 10
+success = 17(7720)
+success(env) = 2
+success = 3(1170)
+success(env) = 0
+success = 0(181)
+edge collapsing done!
+time = 2.2405s
+#v = 17026
+#t = 93060
+max_energy = 209.14
+avg_energy = 5.28796
+edge swapping...
+fixed 0 tangled element
+success3 = 601
+success4 = 2485
+success5 = 258
+success = 3344(48975)
+edge swapping done!
+time = 0.316216s
+#v = 17026
+#t = 92717
+max_energy = 209.14
+avg_energy = 5.23278
+vertex smoothing...
+success = 4946(15742)
+vertex smoothing done!
+time = 0.41672s
+#v = 17026
+#t = 92717
+max_energy = 209.14
+avg_energy = 5.17602
+updating sclaing field ...
+filter_energy = 8
+is_hit_min_edge_length = 0
+enlarge envelope, eps = 0.174521
+//////////////// pass 3 ////////////////
+edge splitting...
+fixed 0 tangled element
+success = 28921(28921)
+edge splitting done!
+time = 0.255362s
+#v = 45947
+#t = 241550
+max_energy = 209.14
+avg_energy = 4.92282
+edge collapsing...
+fixed 0 tangled element
+success(env) = 2380
+success = 18525(198415)
+success(env) = 235
+success = 1534(105835)
+success(env) = 38
+success = 214(30966)
+success(env) = 10
+success = 57(5180)
+success(env) = 2
+success = 20(1493)
+success(env) = 0
+success = 3(521)
+success(env) = 0
+success = 0(77)
+edge collapsing done!
+time = 3.6848s
+#v = 25594
+#t = 140819
+max_energy = 129.595
+avg_energy = 4.53863
+edge swapping...
+fixed 0 tangled element
+success3 = 1443
+success4 = 8045
+success5 = 782
+success = 10270(98557)
+edge swapping done!
+time = 0.792341s
+#v = 25594
+#t = 140158
+max_energy = 129.595
+avg_energy = 4.40583
+vertex smoothing...
+success = 13492(23163)
+vertex smoothing done!
+time = 0.535544s
+#v = 25594
+#t = 140158
+max_energy = 129.595
+avg_energy = 4.21145
+//////////////// pass 4 ////////////////
+edge splitting...
+fixed 0 tangled element
+success = 7639(7639)
+edge splitting done!
+time = 0.26499s
+#v = 33233
+#t = 175997
+max_energy = 129.595
+avg_energy = 4.23065
+edge collapsing...
+fixed 0 tangled element
+success(env) = 1172
+success = 7276(153389)
+success(env) = 86
+success = 399(70027)
+success(env) = 11
+success = 41(9182)
+success(env) = 0
+success = 3(1000)
+success(env) = 0
+success = 0(47)
+edge collapsing done!
+time = 2.24639s
+#v = 25514
+#t = 139810
+max_energy = 129.595
+avg_energy = 4.19907
+edge swapping...
+fixed 0 tangled element
+success3 = 495
+success4 = 4258
+success5 = 363
+success = 5116(88938)
+edge swapping done!
+time = 0.57939s
+#v = 25514
+#t = 139678
+max_energy = 129.595
+avg_energy = 4.1673
+vertex smoothing...
+success = 12685(22997)
+vertex smoothing done!
+time = 0.479002s
+#v = 25514
+#t = 139678
+max_energy = 129.595
+avg_energy = 4.09101
+updating sclaing field ...
+filter_energy = 8
+is_hit_min_edge_length = 0
+//////////////// pass 5 ////////////////
+edge splitting...
+fixed 0 tangled element
+success = 22447(22447)
+edge splitting done!
+time = 0.293838s
+#v = 47961
+#t = 257994
+max_energy = 129.595
+avg_energy = 4.31511
+edge collapsing...
+fixed 0 tangled element
+success(env) = 2971
+success = 13816(252166)
+success(env) = 269
+success = 1117(108977)
+success(env) = 31
+success = 128(20801)
+success(env) = 3
+success = 40(2875)
+success(env) = 0
+success = 12(971)
+success(env) = 0
+success = 2(273)
+success(env) = 0
+success = 0(42)
+edge collapsing done!
+time = 2.98693s
+#v = 32846
+#t = 182045
+max_energy = 129.595
+avg_energy = 4.07547
+edge swapping...
+fixed 0 tangled element
+success3 = 851
+success4 = 6294
+success5 = 508
+success = 7653(124540)
+edge swapping done!
+time = 1.09299s
+#v = 32846
+#t = 181702
+max_energy = 129.595
+avg_energy = 4.02017
+vertex smoothing...
+success = 19183(30404)
+vertex smoothing done!
+time = 0.510486s
+#v = 32846
+#t = 181702
+max_energy = 129.595
+avg_energy = 3.90394
+//////////////// pass 6 ////////////////
+edge splitting...
+fixed 0 tangled element
+success = 7250(7250)
+edge splitting done!
+time = 0.319347s
+#v = 40096
+#t = 216989
+max_energy = 129.595
+avg_energy = 3.98537
+edge collapsing...
+fixed 0 tangled element
+success(env) = 1750
+success = 7346(216688)
+success(env) = 91
+success = 339(76324)
+success(env) = 13
+success = 34(6689)
+success(env) = 0
+success = 3(650)
+success(env) = 0
+success = 1(98)
+success(env) = 0
+success = 0(45)
+edge collapsing done!
+time = 2.10946s
+#v = 32373
+#t = 179590
+max_energy = 129.595
+avg_energy = 3.91272
+edge swapping...
+fixed 0 tangled element
+success3 = 280
+success4 = 3439
+success5 = 231
+success = 3950(116069)
+edge swapping done!
+time = 0.766779s
+#v = 32373
+#t = 179541
+max_energy = 129.595
+avg_energy = 3.89838
+vertex smoothing...
+success = 17938(29935)
+vertex smoothing done!
+time = 0.451067s
+#v = 32373
+#t = 179541
+max_energy = 129.595
+avg_energy = 3.84718
+updating sclaing field ...
+filter_energy = 8
+is_hit_min_edge_length = 0
+//////////////// pass 7 ////////////////
+edge splitting...
+fixed 0 tangled element
+success = 11924(11924)
+edge splitting done!
+time = 0.273859s
+#v = 44297
+#t = 241992
+max_energy = 152.636
+avg_energy = 4.0832
+edge collapsing...
+fixed 0 tangled element
+success(env) = 2351
+success = 7751(339028)
+success(env) = 204
+success = 621(87423)
+success(env) = 24
+success = 81(13819)
+success(env) = 6
+success = 14(2439)
+success(env) = 3
+success = 7(428)
+success(env) = 0
+success = 3(207)
+success(env) = 0
+success = 0(55)
+edge collapsing done!
+time = 2.42251s
+#v = 35820
+#t = 199189
+max_energy = 26.0926
+avg_energy = 3.90735
+edge swapping...
+fixed 0 tangled element
+success3 = 424
+success4 = 3513
+success5 = 204
+success = 4141(130226)
+edge swapping done!
+time = 0.926537s
+#v = 35820
+#t = 198969
+max_energy = 15.1646
+avg_energy = 3.88482
+vertex smoothing...
+success = 20441(33410)
+vertex smoothing done!
+time = 0.484298s
+#v = 35820
+#t = 198969
+max_energy = 13.2767
+avg_energy = 3.81627
+//////////////// pass 8 ////////////////
+edge splitting...
+fixed 0 tangled element
+success = 4715(4715)
+edge splitting done!
+time = 0.32444s
+#v = 40535
+#t = 221955
+max_energy = 15.3877
+avg_energy = 3.90431
+edge collapsing...
+fixed 0 tangled element
+success(env) = 1597
+success = 4710(320644)
+success(env) = 85
+success = 218(59238)
+success(env) = 4
+success = 18(5026)
+success(env) = 0
+success = 0(642)
+edge collapsing done!
+time = 1.94426s
+#v = 35589
+#t = 197961
+max_energy = 12.8442
+avg_energy = 3.83049
+edge swapping...
+fixed 0 tangled element
+success3 = 183
+success4 = 2077
+success5 = 91
+success = 2351(125993)
+edge swapping done!
+time = 0.76833s
+#v = 35589
+#t = 197869
+max_energy = 12.3111
+avg_energy = 3.82266
+vertex smoothing...
+success = 19639(33180)
+vertex smoothing done!
+time = 0.449136s
+#v = 35589
+#t = 197869
+max_energy = 12.3111
+avg_energy = 3.79103
+//////////////// pass 9 ////////////////
+edge splitting...
+fixed 0 tangled element
+success = 3913(3913)
+edge splitting done!
+time = 0.238065s
+#v = 39502
+#t = 216566
+max_energy = 13.7802
+avg_energy = 3.86892
+edge collapsing...
+fixed 0 tangled element
+success(env) = 1329
+success = 3895(314777)
+success(env) = 44
+success = 134(47446)
+success(env) = 3
+success = 11(3228)
+success(env) = 1
+success = 1(216)
+success(env) = 0
+success = 0(106)
+edge collapsing done!
+time = 1.94427s
+#v = 35461
+#t = 197317
+max_energy = 12.3111
+avg_energy = 3.80413
+edge swapping...
+fixed 0 tangled element
+success3 = 109
+success4 = 1435
+success5 = 52
+success = 1596(124024)
+edge swapping done!
+time = 0.709575s
+#v = 35461
+#t = 197260
+max_energy = 12.3111
+avg_energy = 3.79936
+vertex smoothing...
+success = 19005(33057)
+vertex smoothing done!
+time = 0.393122s
+#v = 35461
+#t = 197260
+max_energy = 12.3111
+avg_energy = 3.78048
+updating sclaing field ...
+filter_energy = 8
+is_hit_min_edge_length = 0
+//////////////// pass 10 ////////////////
+edge splitting...
+fixed 0 tangled element
+success = 1665(1665)
+edge splitting done!
+time = 0.276567s
+#v = 37126
+#t = 205434
+max_energy = 17.8705
+avg_energy = 3.82817
+edge collapsing...
+fixed 0 tangled element
+success(env) = 523
+success = 1486(410924)
+success(env) = 40
+success = 120(35835)
+success(env) = 4
+success = 10(3670)
+success(env) = 0
+success = 0(267)
+edge collapsing done!
+time = 1.9471s
+#v = 35510
+#t = 197586
+max_energy = 10.5638
+avg_energy = 3.79189
+edge swapping...
+fixed 0 tangled element
+success3 = 62
+success4 = 842
+success5 = 43
+success = 947(123212)
+edge swapping done!
+time = 0.820962s
+#v = 35510
+#t = 197567
+max_energy = 9.25712
+avg_energy = 3.78914
+vertex smoothing...
+success = 18570(33112)
+vertex smoothing done!
+time = 0.395094s
+#v = 35510
+#t = 197567
+max_energy = 8.47487
+avg_energy = 3.77456
+//////////////// postprocessing ////////////////
+edge collapsing...
+fixed 0 tangled element
+success(env) = 96
+success = 208(434546)
+success(env) = 9
+success = 13(18200)
+success(env) = 2
+success = 5(1364)
+success(env) = 1
+success = 1(454)
+success(env) = 0
+success = 0(110)
+edge collapsing done!
+time = 1.94751s
+#v = 35283
+#t = 196357
+max_energy = 7.98705
+avg_energy = 3.77407
+Assigning Element GrainIDs:   0% 0/81 [00:00<?, ?it/s]Assigning Element GrainIDs:   4% 3/81 [00:00<00:04, 18.51it/s]Assigning Element GrainIDs:  10% 8/81 [00:00<00:03, 22.49it/s]Assigning Element GrainIDs:  12% 10/81 [00:00<00:03, 20.84it/s]Assigning Element GrainIDs:  15% 12/81 [00:00<00:03, 18.37it/s]Assigning Element GrainIDs:  17% 14/81 [00:00<00:03, 17.27it/s]Assigning Element GrainIDs:  21% 17/81 [00:00<00:03, 19.29it/s]Assigning Element GrainIDs:  23% 19/81 [00:00<00:03, 18.66it/s]Assigning Element GrainIDs:  28% 23/81 [00:01<00:02, 21.01it/s]Assigning Element GrainIDs:  32% 26/81 [00:01<00:02, 20.58it/s]Assigning Element GrainIDs:  36% 29/81 [00:01<00:02, 17.44it/s]Assigning Element GrainIDs:  40% 32/81 [00:01<00:02, 18.92it/s]Assigning Element GrainIDs:  43% 35/81 [00:01<00:02, 20.41it/s]Assigning Element GrainIDs:  47% 38/81 [00:01<00:02, 16.34it/s]Assigning Element GrainIDs:  51% 41/81 [00:02<00:02, 17.99it/s]Assigning Element GrainIDs:  54% 44/81 [00:02<00:02, 17.91it/s]Assigning Element GrainIDs:  58% 47/81 [00:02<00:01, 19.63it/s]Assigning Element GrainIDs:  62% 50/81 [00:02<00:01, 15.60it/s]Assigning Element GrainIDs:  64% 52/81 [00:02<00:01, 15.46it/s]Assigning Element GrainIDs:  69% 56/81 [00:02<00:01, 17.66it/s]Assigning Element GrainIDs:  72% 58/81 [00:03<00:01, 17.16it/s]Assigning Element GrainIDs:  74% 60/81 [00:03<00:01, 16.67it/s]Assigning Element GrainIDs:  80% 65/81 [00:03<00:00, 19.08it/s]Assigning Element GrainIDs:  84% 68/81 [00:03<00:00, 17.52it/s]Assigning Element GrainIDs:  88% 71/81 [00:03<00:00, 17.30it/s]Assigning Element GrainIDs:  91% 74/81 [00:03<00:00, 17.79it/s]Assigning Element GrainIDs:  94% 76/81 [00:04<00:00, 16.92it/s]Assigning Element GrainIDs:  96% 78/81 [00:04<00:00, 12.82it/s]Assigning Element GrainIDs: 100% 81/81 [00:04<00:00, 13.24it/s]
+
+
+================
+ XTAL_MESHER
+================
+Meshing With fTetWild
+Meshing Completed
+Removing Bounding Mesh
+Converting To Quadratic Tets
+Generating Element and Node Sets...
+Writing .VTK & .INP
+FINISHED - Total processing time:  192.75896525382996 s
+

@@ -1,0 +1,19 @@
+Triple junction statistics
+--------------------------
+Definition:
+- only internal nodes are considered (no RVE boundary)
+- triple-junction nodes: internal nodes touched by >= 3 grains
+- triple-junction segments: internal tetra edge-segments with >= 3 grains
+
+Total number of internal nodes (no RVE boundary): 171662
+Number of exact-1-grain internal nodes: 116421
+Number of exact-2-grain internal nodes: 47529
+Number of exact-3-grain internal nodes: 7436
+Number of exact-4-grain internal nodes: 270
+Number of exact-5-grain internal nodes: 6
+Number of exact->=6-grain internal nodes: 0
+Number of triple-junction nodes (>=3 grains): 7712
+Number of triple-junction segments: 7711
+Total triple-junction length: 1.7956305018163872e+04
+RVE volume: 4.2179069000063278e+06
+Triple-junction density (length/volume): 4.2571601137372031e-03

@@ -1,0 +1,22 @@
+	 smoothing:   0% 0/20 [00:00<?, ?it/s]	 smoothing:  10% 2/20 [00:00<00:01, 11.45it/s]	 smoothing:  20% 4/20 [00:00<00:01, 12.06it/s]	 smoothing:  30% 6/20 [00:00<00:01, 11.69it/s]	 smoothing:  40% 8/20 [00:00<00:01, 11.90it/s]	 smoothing:  50% 10/20 [00:00<00:00, 11.25it/s]	 smoothing:  55% 11/20 [00:00<00:00, 10.80it/s]	 smoothing:  65% 13/20 [00:01<00:00, 11.43it/s]	 smoothing:  75% 15/20 [00:01<00:00, 11.22it/s]	 smoothing:  85% 17/20 [00:01<00:00, 10.83it/s]	 smoothing:  95% 19/20 [00:01<00:00, 11.10it/s]	 smoothing: 100% 20/20 [00:01<00:00, 11.33it/s]
+	 smoothing:   0% 0/20 [00:00<?, ?it/s]	 smoothing:  10% 2/20 [00:00<00:01, 13.28it/s]	 smoothing:  20% 4/20 [00:00<00:01, 12.75it/s]	 smoothing:  30% 6/20 [00:00<00:01, 13.96it/s]	 smoothing:  40% 8/20 [00:00<00:00, 12.72it/s]	 smoothing:  50% 10/20 [00:00<00:00, 11.75it/s]	 smoothing:  60% 12/20 [00:01<00:00, 11.21it/s]	 smoothing:  70% 14/20 [00:01<00:00, 12.68it/s]	 smoothing:  80% 16/20 [00:01<00:00, 11.89it/s]	 smoothing:  90% 18/20 [00:01<00:00, 11.29it/s]	 smoothing: 100% 20/20 [00:01<00:00, 12.85it/s]
+	 smoothing:   0% 0/20 [00:00<?, ?it/s]	 smoothing:  10% 2/20 [00:00<00:01, 12.09it/s]	 smoothing:  15% 3/20 [00:00<00:01, 10.72it/s]	 smoothing:  20% 4/20 [00:00<00:01, 10.32it/s]	 smoothing:  30% 6/20 [00:00<00:01, 10.32it/s]	 smoothing:  35% 7/20 [00:00<00:01, 10.11it/s]	 smoothing:  40% 8/20 [00:00<00:01,  9.99it/s]	 smoothing:  45% 9/20 [00:00<00:01,  9.97it/s]	 smoothing:  50% 10/20 [00:00<00:01,  9.97it/s]	 smoothing:  60% 12/20 [00:01<00:00, 10.00it/s]	 smoothing:  70% 14/20 [00:01<00:00,  9.99it/s]	 smoothing:  80% 16/20 [00:01<00:00, 10.02it/s]	 smoothing:  90% 18/20 [00:01<00:00, 10.07it/s]	 smoothing:  95% 19/20 [00:01<00:00,  9.86it/s]	 smoothing: 100% 20/20 [00:01<00:00, 10.05it/s]
+
+================
+ XTAL_SMOOTHER
+================
+Reading Triangle Data
+Smooth Exterior Triple Lines
+	 forming graph
+	 computing laplacian
+Smooth Interior Triple Lines
+	 forming graph
+	 computing laplacian
+Smooth Boundaries
+	 forming graph
+	 computing laplacian
+Writing Grain Surface Meshes
+
+Writing Whole Surface Mesh
+FINISHED - Total processing time:  147.59695076942444 s
+

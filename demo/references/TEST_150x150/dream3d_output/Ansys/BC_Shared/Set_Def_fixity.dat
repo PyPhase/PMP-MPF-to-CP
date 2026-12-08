@@ -1,0 +1,28 @@
+/com *************** Set Def ****************
+/com Corner node Definition for Phase-Field RVEs
+/com Generated on 2026-12-02T14:41:44 with python
+/com *********************************
+CMBLOCK, XmYmZm ,NODE, 1 
+(8i10)
+         3
+CMBLOCK, XpYmZm ,NODE, 1 
+(8i10)
+     12452
+CMBLOCK, XmYpZm ,NODE, 1 
+(8i10)
+       390
+CMBLOCK, XpYpZm ,NODE, 1 
+(8i10)
+     12881
+CMBLOCK, XmYmZp ,NODE, 1 
+(8i10)
+        22
+CMBLOCK, XpYmZp ,NODE, 1 
+(8i10)
+     12470
+CMBLOCK, XmYpZp ,NODE, 1 
+(8i10)
+       404
+CMBLOCK, XpYpZp ,NODE, 1 
+(8i10)
+     12888

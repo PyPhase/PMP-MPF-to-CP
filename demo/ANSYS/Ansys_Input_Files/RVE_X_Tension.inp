@@ -1,0 +1,153 @@
+! Cubic-elastic polycrystal RVE under 400 MPa uniaxial tension in X
+! Run in a fresh MAPDL session with Ansys_Input_Files/ in the working directory.
+! Units: N, mm, MPa, s. Output: D_X.test (mm) and FR_X.test (N).
+
+/PREP7
+/UNITS,MPA
+CSYS,0
+
+
+! 1. Mesh, grain sets and boundary components
+SHPP,OFF,,NOWARN             ! Preserve the source mesh import settings
+ETCON,SET
+/INPUT,../Node_Sep_Def,dat
+N,1,0,0,1                    ! Reference node for the negative faces
+N,2,0,0,1                    ! Reference node for the positive faces
+/INPUT,../Elem_Sep_Def,dat
+/INPUT,../Set_Sep_Def,dat
+/INPUT,../BC_Shared/Set_Def_fixity,dat
+/INPUT,../BC_Shared/Node_Set_Def,dat
+
+! Optional grain orientations: define local axes and assign ESYS by grain.
+/INPUT,Ansys_Input_Files/Generate_Fiber_Texture,dat
+/INPUT,Ansys_Input_Files/Elem_Orient_Fiber,dat
+CSYS,0
+
+
+! 2. Cubic elasticity in the element axes and cohesive grain boundaries
+TREF,850
+MP,ALPX,1,1.2e-5
+c11sc = 250000               ! Example crystal stiffnesses [MPa]
+c12sc = 150000
+c44sc = 120000
+esc  = (c11sc-c12sc)*(c11sc+2*c12sc)/(c11sc+c12sc)
+nusc = c12sc/(c11sc+c12sc)
+MP,EX,1,esc
+MP,EY,1,esc
+MP,EZ,1,esc
+MP,NUXY,1,nusc
+MP,NUYZ,1,nusc
+MP,NUXZ,1,nusc
+MP,GXY,1,c44sc
+MP,GYZ,1,c44sc
+MP,GXZ,1,c44sc
+
+! Optional USERMAT: supply TB,USER and model constants for material 1.
+! Substitute the model-specific include for the cubic elastic MP block above.
+!/INPUT,Ansys_Input_Files/UserMat_Def,dat
+
+! All solid grains share the cubic elastic law defined as material 1
+ESEL,S,ENAME,,187
+EMODIF,ALL,MAT,1
+ALLSEL,ALL
+
+! Import the cohesive elements, then read their shared material ID
+/INPUT,../Interface_Sep_Def,dat
+ESEL,S,ENAME,,204
+*GET,first_iface,ELEM,0,NUM,MIN
+*GET,czm_mat,ELEM,first_iface,ATTR,MAT
+ALLSEL,ALL
+
+TB,CZM,czm_mat,1,,BILI
+TBDATA,1,1e6,.001,-1e6,.001,0.1,1
+
+
+! 3. Planar face constraints and translational DOFs at the reference nodes
+/INPUT,../BC_Shared/CE_Def_X,dat
+/INPUT,../BC_Shared/CE_Def_Y,dat
+/INPUT,../BC_Shared/CE_Def_Z,dat
+
+ET,100000,MASS21
+KEYOPT,100000,3,2
+TYPE,100000
+R,100000,0.001
+REAL,100000
+MAT,100000
+EN,2000000,1
+R,100001,0.003
+REAL,100001
+EN,2000001,2
+ALLSEL,ALL
+FINISH
+
+
+! 4. Static tension ramp on the positive X face
+/SOLU
+ANTYPE,STATIC
+! Optional solution-start callback for models that implement USOLBEG.
+!USRCAL,USOLBEG
+EQSLV,PCG,1e-8,,,,,,1
+D,1,UX,0
+D,1,UY,0
+D,1,UZ,0
+*DIM,pr_xx,TABLE,2,1,1,TIME
+*TAXIS,pr_xx(1),1,0,1
+pr_xx(1,1) = 0
+pr_xx(2,1) = -400           ! Negative face pressure acts in tension
+ESEL,U,ENAME,,153,156
+SF,X_p,PRES,%pr_xx%
+ALLSEL,ALL
+TIME,1
+AUTOTS,ON
+NSUBST,10,100,1
+OUTRES,ALL,NONE
+OUTRES,NSOL,ALL
+OUTRES,RSOL,ALL
+OUTRES,STRS,ALL
+OUTRES,EPEL,ALL
+SOLVE
+SAVE,file,db
+FINISH
+
+
+! 5. Reference-node histories at every saved substep
+/POST1
+SET,LAST
+*GET,nsets,ACTIVE,0,SET,NSET
+*CFOPEN,D_X,test
+*VWRITE,'Time [s]','N1 dx','N1 dy','N1 dz','N2 dx','N2 dy','N2 dz'
+(A12,6A16)
+*DO,iset,1,nsets
+SET,,,,,,,iset
+*GET,tval,ACTIVE,0,SET,TIME
+*GET,ux1,NODE,1,U,X
+*GET,uy1,NODE,1,U,Y
+*GET,uz1,NODE,1,U,Z
+*GET,ux2,NODE,2,U,X
+*GET,uy2,NODE,2,U,Y
+*GET,uz2,NODE,2,U,Z
+*VWRITE,tval,ux1,uy1,uz1,ux2,uy2,uz2
+(7G16.8)
+*ENDDO
+*CFCLOS
+
+*CFOPEN,FR_X,test
+*VWRITE,'Time [s]','N1 Fx','N1 Fy','N1 Fz','N2 Fx','N2 Fy','N2 Fz'
+(A12,6A16)
+*DO,iset,1,nsets
+SET,,,,,,,iset
+*GET,tval,ACTIVE,0,SET,TIME
+*GET,fx1,NODE,1,RF,FX
+*GET,fy1,NODE,1,RF,FY
+*GET,fz1,NODE,1,RF,FZ
+*GET,fx2,NODE,2,RF,FX
+*GET,fy2,NODE,2,RF,FY
+*GET,fz2,NODE,2,RF,FZ
+*VWRITE,tval,fx1,fy1,fz1,fx2,fy2,fz2
+(7G16.8)
+*ENDDO
+*CFCLOS
+
+! Optional project-specific postprocessing.
+!/INPUT,Output_Def,dat
+FINISH

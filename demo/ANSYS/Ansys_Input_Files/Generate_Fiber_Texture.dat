@@ -1,0 +1,178 @@
+! Generate and apply a [001] fibre texture about global Z (build direction).
+! Call in /PREP7 after the mesh and grain sets. This exporter also assigns
+! one SOLID187 element type number per grain, retained after MAT consolidation.
+! Output: Ansys_Input_Files/Elem_Orient_Fiber.dat in the job directory.
+! The output file can also be used directly in a later run of the same mesh.
+
+ft_half = 14                 ! Half-width at half maximum in degrees (0.1 to 45)
+ft_rng = 24681357            ! Fixed seed for reproducible grain assignments
+
+*IF,ft_half,LT,0,OR,ft_half,GT,90,THEN
+*MSG,FATAL
+Fibre texture half-width must be between 0 and 90 degrees.
+*ENDIF
+
+! Enumerate actual component names and retain element components with a numeric suffix.
+CMSEL,ALL
+ALLSEL,ALL
+*GET,ft_total,COMP,0,NCOMP
+ft_bytype = 0
+ft_ng = 0
+*IF,ft_total,GT,0,THEN
+*DIM,ft_index,ARRAY,ft_total
+*DIM,ft_name,STRING,248
+*DO,ft_i,1,ft_total
+*GET,ft_name(1),COMP,ft_i,NAME
+ft_pre = STRSUB(ft_name(1),1,6)
+ft_pre = UPCASE(ft_pre)
+*IF,ft_pre,NE,'GRAIN_',THEN
+*CYCLE
+*ENDIF
+ft_len = STRLENG(ft_name(1))
+*IF,ft_len,LE,6,THEN
+*CYCLE
+*ENDIF
+ft_valid = 1
+*DO,ft_j,7,ft_len
+ft_ch = STRSUB(ft_name(1),ft_j,1)
+ft_pos = STRPOS('0123456789',ft_ch)
+*IF,ft_pos,EQ,0,THEN
+ft_valid = 0
+*EXIT
+*ENDIF
+*ENDDO
+*IF,ft_valid,EQ,1,THEN
+*GET,ft_type,COMP,%ft_name(1)%,TYPE
+*IF,ft_type,EQ,2,THEN
+ft_ng = ft_ng+1
+ft_index(ft_ng) = ft_i
+*ENDIF
+*ENDIF
+*ENDDO
+*ENDIF
+! Check that the discovered components cover every solid once in aggregate.
+! Each component must contain only SOLID187 elements; check their union as well.
+ESEL,S,ENAME,,187
+*GET,ft_nsolid,ELEM,0,COUNT
+*IF,ft_nsolid,EQ,0,THEN
+*MSG,FATAL
+No SOLID187 elements found. Read the solid element file before this include.
+*ENDIF
+ft_sum = 0
+ft_union = 0
+ft_bad = 0
+*IF,ft_ng,GT,0,THEN
+*DO,ft_i,1,ft_ng
+ft_idx = ft_index(ft_i)
+*GET,ft_name(1),COMP,ft_idx,NAME
+CMSEL,S,%ft_name(1)%
+*GET,ft_num,ELEM,0,COUNT
+ESEL,R,ENAME,,187
+*GET,ft_ns,ELEM,0,COUNT
+*IF,ft_ns,NE,ft_num,THEN
+ft_bad = 1
+*ENDIF
+ft_sum = ft_sum+ft_ns
+*ENDDO
+ESEL,NONE
+*DO,ft_i,1,ft_ng
+ft_idx = ft_index(ft_i)
+*GET,ft_name(1),COMP,ft_idx,NAME
+CMSEL,A,%ft_name(1)%
+*ENDDO
+ESEL,R,ENAME,,187
+*GET,ft_union,ELEM,0,COUNT
+*ENDIF
+*IF,ft_sum,NE,ft_nsolid,OR,ft_union,NE,ft_nsolid,THEN
+ft_bad = 1
+*ENDIF
+*IF,ft_bad,EQ,1,THEN
+! Fallback specific to the supplied exporter: one populated SOLID187 TYPE per grain.
+ft_bytype = 1
+ft_ng = 0
+ALLSEL,ALL
+ESEL,S,ENAME,,187
+*GET,ft_el,ELEM,0,NUM,MIN
+*DIM,ft_types,ARRAY,ft_nsolid
+*DO,ft_j,1,ft_nsolid
+*GET,ft_tid,ELEM,ft_el,ATTR,TYPE
+ft_ng = ft_ng+1
+ft_types(ft_ng) = ft_tid
+ESEL,U,TYPE,,ft_tid
+*GET,ft_left,ELEM,0,COUNT
+*IF,ft_left,EQ,0,THEN
+*EXIT
+*ENDIF
+*GET,ft_el,ELEM,0,NUM,MIN
+*ENDDO
+/COM,Fibre texture: grouped SOLID187 elements by element type.
+*ELSE
+/COM,Fibre texture: grouped SOLID187 elements by named grain component.
+*ENDIF
+/COM,Fibre texture: %ft_ng% groups for %ft_nsolid% solid elements.
+ALLSEL,ALL
+
+! Start at 18 as in the example, or above any existing coordinate system.
+*GET,ft_base,CDSY,0,NUM,MAX
+*IF,ft_base,LT,17,THEN
+ft_base = 17
+*ENDIF
+ft_deg = ACOS(-1)/180        ! Works in either APDL angular-function mode
+ft_tail = 0
+*IF,ft_half,GT,0,THEN
+ft_k = LOG(2)/(2*SIN(ft_deg*ft_half/2)**2)
+*IF,ft_k,LT,700,THEN
+ft_tail = EXP(-ft_k)
+*ENDIF
+*ENDIF
+
+*CFOPEN,Ansys_Input_Files/Elem_Orient_Fiber,dat
+*CFWRITE,/COM,Synthetic [001] fibre about global Z
+*VWRITE,ft_ng,ft_half
+/COM,Grains = %I   half-width (degrees) = %G
+*DO,ft_i,1,ft_ng
+ft_cs = ft_base+ft_i
+! Three open-interval uniform variates from the Park-Miller generator.
+ft_rng = MOD(16807*ft_rng,2147483647)
+ft_u = ft_rng/2147483647
+ft_rng = MOD(16807*ft_rng,2147483647)
+ft_phi = 360*ft_deg*ft_rng/2147483647
+ft_rng = MOD(16807*ft_rng,2147483647)
+ft_a = 360*ft_rng/2147483647
+! Hemisphere pole density per solid angle: exp(k*(cos(tilt)-1)).
+ft_ct = 1
+*IF,ft_half,GT,0,THEN
+ft_ct = 1+LOG(1-ft_u*(1-ft_tail))/ft_k
+*ENDIF
+ft_st = SQRT((1-ft_ct)*(1+ft_ct))
+! For Rz(a) Rx(b) Ry(c), R(3,2)=sin(b) and R(3,3)=cos(b)*cos(c).
+! Sample global Z in the crystal frame; a is the independent rotation about global Z.
+ft_b = ASIN(ft_st*SIN(ft_phi))/ft_deg
+ft_c = ATAN2(ft_st*COS(ft_phi),ft_ct)/ft_deg
+*VWRITE,ft_cs,ft_a,ft_b,ft_c
+LOCAL,%I,0,0,0,0,%G,%G,%G
+*ENDDO
+*CFWRITE,CSYS,0
+*CFWRITE,ALLSEL
+*DO,ft_i,1,ft_ng
+ft_cs = ft_base+ft_i
+*IF,ft_bytype,EQ,1,THEN
+ft_tid = ft_types(ft_i)
+*CFWRITE,ESEL,S,TYPE,,ft_tid
+*CFWRITE,EMODIF,ALL,ESYS,ft_cs
+*ELSE
+ft_idx = ft_index(ft_i)
+*GET,ft_name(1),COMP,ft_idx,NAME
+*CFWRITE,CMSEL,S,%ft_name(1)%,ELEM
+*CFWRITE,EMOD,%ft_name(1)%,ESYS,ft_cs
+*ENDIF
+*ENDDO
+*CFWRITE,ALLSEL
+*CFCLOS
+*IF,ft_bytype,EQ,1,THEN
+*DEL,ft_types
+*ENDIF
+*IF,ft_total,GT,0,THEN
+*DEL,ft_index
+*DEL,ft_name
+*ENDIF

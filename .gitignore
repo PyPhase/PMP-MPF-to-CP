@@ -1,0 +1,17 @@
+# Working directory
+/TEST/
+/TEST*
+
+# Python cache and virtual environment
+__pycache__/
+*.pyc
+.venv/
+
+# Large input files in the reference folders
+/demo/references/TEST_110x110/PhaseField_*.vtk
+/demo/references/TEST_110x110/PhaseField_*.vts
+/demo/references/TEST_150x150/PhaseField_*.vtk
+/demo/references/TEST_150x150/PhaseField_*.vts
+
+# Backup
+*~

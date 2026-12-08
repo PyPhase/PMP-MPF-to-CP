@@ -1,0 +1,41 @@
+Conversion of PhaseField_150x150.vts → PhaseField_150x150.vtk (hexahedral elements preserved) is running...
+[96m   [TIMER] Conversion complete in 16.608 s[0m
+[Trim] Clipping mesh using VTK clip filter...
+HEX assigning [92m==================== 100%[0m
+[96m   [TIMER] Assigning hex elements done in 0.614 s[0m
+Warning: tet elements are not available for assigning.
+Detecting nodes on the RVE facets...
+[96m   [TIMER] Node sets constructed in 0.345 s[0m
+   → Trimming along ZMAX (axis 2) at cutoff 190.000000
+   →[Trim] VTK clipping complete.
+Points: 4297500 | Hex: 4218190 | Tet: 0 | Number of grains from point fields: 81 | Sets: point=0 hex_elsets=0 tet_elsets=0
+Conversion of hex → tet mesh is running...
+[96m   [TIMER] Conversion complete in 20.900 s[0m
+HEX assigning [92m==================== 100%[0m
+[96m   [TIMER] Assigning hex elements done in 0.576 s[0m
+TET assigning [92m==================== 100%[0m
+[96m   [TIMER] Assigning tet elements done in 3.700 s[0m
+Points: 4297500 | Hex: 4218190 | Tet: 21090950 | Number of grains from point fields: 81 | Sets: point=0 hex_elsets=80 tet_elsets=81
+Detecting nodes on the RVE facets...
+[96m   [TIMER] Node sets constructed in 0.304 s[0m
+Writing Abaqus .inp for hex mesh via meshio…
+[96m   [TIMER] Wrote Abaqus .inp PhaseField_150x150_hex.inp in 17.704 s[0m
+Starting preparation for DREAM.3D formatting
+   [MEM] Dropped HEX connectivity/sets and released PhaseFields array to reduce peak RAM during extraction.
+   → Found 157644 nodes on the RVE exterior (vectorized).
+   → Found 81 distinct grain IDs (from element-sets).
+   → Found 421410 nodes on grain boundaries (≥2 distinct grains).
+[96m   [TIMER] per-grain counts (vectorized): 3.349 s[0m
+   → Total "used" nodes (RVE ∪ GB): 566362
+   → [Prune] Kept 20434888 faces out of 84363800 candidates (vectorized).
+              [92m=                      9%[0m              [92m===                   19%[0m              [92m=====                 29%[0m              [92m=======               39%[0m              [92m=========             49%[0m              [92m===========           59%[0m              [92m=============         69%[0m              [92m===============       79%[0m              [92m=================     89%[0m              [92m===================   99%[0m              [92m==================== 100%[0m
+[96m   [TIMER] Extracted 1168027 surface triangles (RVE + GB faces) in 20.251 s[0m
+   → among them 315284 and 0 and 852743
+   → Total "used" nodes (RVE ∪ GB) from faces: 566362
+Wrote: dream3d_output/nodes.txt
+Wrote: dream3d_output/nodetype.txt
+Wrote: dream3d_output/triangles.txt
+Wrote: dream3d_output/facelabels.txt
+[96m   [TIMER] All four DREAM.3D files generated in: dream3d_output in 1.624 s[0m
+[96m   [TIMER] DREAM.3D formatting completed in 27.095 s[0m
+[92m[TIMER] The script ran successfully! Total time taken: 129.975 s[0m
