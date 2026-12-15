@@ -1,6 +1,6 @@
 # PyPhase-workflow
 
-Automated conversion of OpenPhase microstructures into grain-resolved finite-element meshes for Abaqus and Ansys, with optional cohesive elements along grain boundaries.
+Automated conversion of Phase-Field generated microstructures into grain-resolved finite-element meshes for Abaqus and Ansys, with optional cohesive elements along grain boundaries.
 
 **Establishing process-microstructure-property relationships digitally, with application to additively-manufactured materials**
 
@@ -16,13 +16,13 @@ when transferring them into mechanical analysis, enabling more physically inform
 
 ## Overview
 
-PyPhase-workflow provides the transfer between multi-phase-field microstructure simulations and subsequent mechanical analysis. Starting from an OpenPhase `.vts` or `.vtk` file, it extracts grain boundaries, uses XtalMesh to smooth the surfaces and generate a boundary-conforming tetrahedral mesh, and exports Ansys-compatible mesh definitions.
+The current workflow provides the transfer between phase-field microstructure simulations and subsequent mechanical analysis. Starting from an OpenPhase `.vts` or `.vtk` file, it extracts grain boundaries, uses XtalMesh to smooth the surfaces and generate a boundary-conforming tetrahedral mesh, and exports Ansys-compatible mesh definitions.
 
 **Processing conditions → MPF simulation → RVE reconstruction and meshing → CPFEM/CZM → Mechanical response**
 
 The workflow brings together:
 
-- **OpenPhase** for multiphase-field microstructure evolution.
+- **OpenPhase** for phase-field microstructure evolution.
 - **Python-based data transfer** for grain identification, geometry processing, and preparation of representative volume elements (RVEs).
 - **DREAM.3D-compatible representations and XtalMesh** for grain-boundary smoothing and conformal tetrahedral meshing.
 - **Ansys** for crystal-plasticity analysis, with optional cohesive-zone interfaces for grain-boundary-sensitive mechanics.
@@ -76,7 +76,7 @@ Compare generated meshes and grain sets with the corresponding example in `demo/
 |---|---|
 | `run_voxel.sh`, `run_xtalmesh.sh` | Host launcher and container wrapper |
 | `scheme.png` | Workflow overview figure in the repository root |
-| `demo/PhaseField_110x110.vts`, `demo/PhaseField_150x150.vts` | Example OpenPhase inputs |
+| `demo/PhaseField_110x110.vts`, `demo/PhaseField_150x150.vts` | Example  inputs |
 | `scripts/` | Python drivers, mesh class and export helpers |
 | `demo/ANSYS/Ansys_Input_Files/` | X- and Z-tension input decks and fibre-texture generator |
 | `demo/ANSYS/Run_Ansys.sh` | MAPDL launcher |
@@ -192,7 +192,7 @@ An automated run produces a separate log file for each processing step. These fi
 
 | Stage | Log relative to `TEST/` |
 |---|---|
-| OpenPhase conversion | `nohup.out.ExportMicrostructure` |
+|  conversion | `nohup.out.ExportMicrostructure` |
 | Smoothing | `dream3d_output/nohup.out.SMOOTHER` |
 | Meshing | `dream3d_output/nohup.out.MESHER` |
 | Ansys export | `dream3d_output/Ansys/nohup.out.ANSYS` |
@@ -217,9 +217,9 @@ V. Kindrachuk, K. Kianinejad, C. Haftaoglu, and R. Darvishi Kamachali,
 
 Publication details and the corresponding repository release identifier will be added when available. This README documents practical use of the transfer workflow. The manuscript describes the scientific models and applications.
 
-The workflow uses or interfaces with:
+The workflow interfaces with:
 
-- [OpenPhase](https://git.bam.de/NumericalTools52/openphase)
+- [OpenPhase](https://openphase.rub.de/)
 - [XtalMesh](https://github.com/jonathanhestroffer/XtalMesh), including its smoothing and tetrahedral-meshing workflow
 - [DREAM.3D surface-file conventions](https://dream3d.bluequartz.net/Help/2_Tutorials/SurfaceMeshing/)
 - [VTK](https://vtk.org/), [meshio](https://github.com/nschloe/meshio), and [NumPy](https://numpy.org/)
