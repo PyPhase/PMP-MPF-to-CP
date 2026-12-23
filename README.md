@@ -42,7 +42,7 @@ The automated workflow has three preprocessing stages and an optional mechanical
 
 `run_voxel.sh` runs the preprocessing stages and launches MAPDL when available, reports workflow progress and elapsed times in the terminal, and saves detailed processing output in stage-specific nohup-files. The Python drivers share the `MicrostructureMesh` class and helper routines to avoid unnecessary intermediate mesh files.
 
-The supplied tension examples include material properties, grain orientations, loading and solver settings. OpenPhase supplies the initial microstructure.
+The supplied tension examples include material properties, grain orientations, loading and solver settings. MPF simulations supply the initial microstructure.
 
 
 
@@ -228,4 +228,4 @@ Please acknowledge the relevant upstream software and publications when using th
 
 ## License
 
-A license for this repository has not yet been specified. Upstream tools remain subject to their respective licenses.
+This project is licensed under the MIT License.
