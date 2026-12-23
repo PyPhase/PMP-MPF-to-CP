@@ -212,7 +212,7 @@ It is intended as a foundation for further process-aware, microstructure-resolve
 
 The methodology is described in the accompanying manuscript:
 
-V. Kindrachuk, K. Kianinejad, C. Haftaoglu, and R. Darvishi Kamachali, 
+Vitaliy Kindrachuk, Kaveh Kianinejad, Cetin Haftaoglu, and Reza Darvishi Kamachali, 
 *A Process–Microstructure–Property Workflow Combining Phase-Field Simulation and Crystal Plasticity Modelling with Demonstration for Creep Prediction.*
 
 Publication details and the corresponding repository release identifier will be added when available. This README documents practical use of the transfer workflow. The manuscript describes the scientific models and applications.
